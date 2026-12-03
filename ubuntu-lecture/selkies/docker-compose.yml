@@ -17,5 +17,11 @@ services:
       - PGID=${PGID:-1000}
       - WHISPER_MODEL=${WHISPER_MODEL:-medium}
       - COURSE_XLSX=/courses/디지털 원격훈련 HRD 아카이브 과정 리스트.xlsx
+      - SELKIES_USE_CSS_SCALING=${SELKIES_USE_CSS_SCALING:-true}
+      - SELKIES_FRAMERATE=${SELKIES_FRAMERATE:-30}
+      - SELKIES_VIDEO_CRF=${SELKIES_VIDEO_CRF:-30}
+      - SELKIES_AUDIO_BITRATE=${SELKIES_AUDIO_BITRATE:-96000}
+      - SELKIES_GAMEPAD_ENABLED=false
+      - SELKIES_PRINTING_ENABLED=false
     shm_size: "2g"
     restart: unless-stopped

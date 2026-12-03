@@ -20,7 +20,7 @@
 | 화면 크기 | `data/resolution` 파일로 바꿈 | 접속한 브라우저 창 크기에 자동으로 맞춤 |
 | 기반 | `python:3.12-slim` + Xvfb·fluxbox·x11vnc | `linuxserver/baseimage-selkies:debiantrixie` (X11 모드, openbox) |
 | 사용자·홈 | `lecture` · `/home/lecture` | `abc` · `/config` |
-| 유휴 메모리 | 가벼움 | 약 0.5GB 더 씀 |
+| 유휴 메모리 (맥 측정) | 약 390MB | 약 460~490MB |
 
 - 콘솔의 `듣기 시작` 은 쓰지 않는다. selkies 화면이 이미 소리를 내므로 켜면 두 번 들린다. 녹음은 듣기와 무관하게 컨테이너 안에서 바로 받는다 (`AUDIO_SOURCE=output.monitor`)
 - 콘솔의 `/screen` 페이지는 noVNC 전용이라 여기서는 쓰지 않는다. 화면은 6180 탭에서 본다
@@ -86,6 +86,10 @@ cd ../selkies && docker compose up -d
 | `COURSE_DIR` | `../../../../references/study` | 과정 리스트 엑셀이 있는 폴더 |
 | `WHISPER_MODEL` | `medium` | 전사 모델 (`small`·`medium`·`large-v3`) |
 | `PUID`·`PGID` | `1000` | 데이터 폴더 파일 소유자 |
+| `SELKIES_USE_CSS_SCALING` | `true` | `true` 면 Retina 같은 고배율 화면에서도 창의 논리 크기(예 1280x720)로 송출하고 늘려 보인다. `false` 면 배율만큼 키워(예 2560x1440) 송출 |
+| `SELKIES_FRAMERATE` | `30` | 송출 프레임 수 처음 값 |
+| `SELKIES_VIDEO_CRF` | `30` | 움직이는 동안의 화질 처음 값 (낮을수록 선명, 송신량 증가). 멈춘 화면은 따로 CRF 18 로 다시 그린다 |
+| `SELKIES_AUDIO_BITRATE` | `96000` | 소리 비트레이트 (Opus) |
 
 기본 포트 6180·8190 은 noVNC 판 기본(6080·8090)과 그 [하나 더 띄우기](../novnc/README.md#하나-더-띄우기) 예시(6081·8091)를 비켜 둔 값이다.
 
@@ -131,17 +135,39 @@ cd ~/git/docker-composes/ubuntu-lecture/selkies
 - 출력: 컨테이너별 CPU 평균, 메모리 최대, 송신량(MB, Mbps). 송신량이 곧 터널로 PC 에 가는 양이다
 - 체감 항목은 직접 본다: 영상 끊김, 소리와 화면 어긋남, 조작 반응
 
-### 맥 로컬 측정 (2026-12-03, M1 · Docker Desktop · 30초 × 2회)
+## 화면 송출 설정
 
-화면 1280x720, 같은 테스트 영상(움직이는 색막대 1280x720 30fps + 소리)을 컨테이너 브라우저에서 재생하고 PC 쪽은 헤드리스 Chrome 1280x720 으로 접속했다. noVNC 는 8090 소리 스트림(mp3 128kbps)도 같이 받았다.
+selkies 기본값(60fps · CRF 25 · 배율만큼 키운 해상도)을 강의 수강에 맞게 낮췄다 (`docker-compose.yml`). 게임패드·인쇄 기능도 끈다 (인쇄용 cupsd 가 뜨지 않는다).
 
-| | CPU 평균 | 메모리 최대 | 송신량 |
+- 화면 왼쪽 사이드바에서 접속한 브라우저마다 바꿀 수 있다. 글자가 흐리게 보이면 사이드바의 HiDPI 를 켠다 (그 브라우저에 기억된다). 대신 Retina 에서는 CPU·송신량이 2~3배가 된다
+- 서버 쪽 기본값을 바꾸려면 `.env` 에 위 설정 표의 변수를 넣고 `docker compose up -d`
+
+### 맥 로컬 측정 (2026-12-03, M1 · Docker Desktop 4코어 · 각 30초)
+
+컨테이너 화면 1280x720, PC 쪽은 헤드리스 Chrome 1280x720 창으로 접속했다. CPU 는 컨테이너 전체(브라우저 영상 재생 포함, 400% 만점). noVNC 는 8090 소리 스트림(mp3 128kbps)을 같이 받았다. 루프백이라 대역폭 제한은 없다.
+
+강의형 영상 (슬라이드가 10초마다 바뀌고 오른쪽 아래 320x240 만 계속 움직임 + 소리):
+
+| | PC 배율 | CPU 평균 | 송신량 |
 |---|---|---|---|
-| noVNC | 55~63% | 약 630MB | 17.3 Mbps (30초 63MB) |
-| selkies | 43~50% | 600~1,100MB | 3.9 Mbps (30초 14MB) |
+| noVNC | 2배 | 60% | 3.9 Mbps |
+| selkies 기본값 (2560x1440 · 60fps · CRF 25) | 2배 | 82% | 2.6 Mbps |
+| selkies 이 설정 (1280x720 · 30fps · CRF 30) | 2배 | 47% | 1.1 Mbps |
 
-- selkies 가 송신량은 약 4분의 1, CPU 는 약간 낮다. 메모리는 같거나 더 쓴다
-- 루프백이라 대역폭 제한이 없었다. 좁은 터널에서는 noVNC 가 화면 갱신을 줄여 끊기므로 차이가 더 벌어질 수 있다. 실제 강의(슬라이드 위주)는 테스트 영상보다 움직임이 적어 둘 다 송신량이 줄어든다
+전체가 움직이는 테스트 영상 (색막대 1280x720 30fps + 소리, 최악 조건):
+
+| | PC 배율 | CPU 평균 | 송신량 |
+|---|---|---|---|
+| noVNC | 1배 | 55~63% | 17.3 Mbps |
+| selkies 기본값 | 1배 | 43~54% | 3.9 Mbps |
+| selkies 기본값 | 2배 | 105% | 10.3 Mbps |
+| selkies 이 설정 | 1배 | 49% | 3.1 Mbps |
+| selkies 이 설정 | 2배 | 45% | 3.1 Mbps |
+
+- 이 설정이면 PC 배율과 상관없이 같은 부하다. 기본값은 Retina 맥에서 접속하면 noVNC 보다 CPU 를 더 쓴다
+- CRF 30 에서도 멈춘 글자는 CRF 25 와 구분되지 않았다 (멈추면 CRF 18 로 다시 그림)
+- 재생 중 메모리는 두 판 모두 450~700MB 안팎이다
+- 적용하지 않은 것: 컨테이너 브라우저 `--disable-gpu` (CPU 45% → 58% 로 오히려 늘어남)
 
 ## 지킬 것
 
