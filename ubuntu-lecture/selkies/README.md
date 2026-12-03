@@ -122,18 +122,15 @@ noVNC 판과 같은 패키지(`/opt/venv`, Python 3.12)와 xdotool·scrot·xclip
 - 스크립트는 `data/` 아래(예: `data/scripts/`)에 두고 화면 안 터미널에서 돌린다. 홈은 `/config`
 - selkies 기본값은 Wayland 지만 이 이미지는 `PIXELFLUX_WAYLAND=false` 로 X11 을 쓴다. Wayland 로 바꾸면 pyautogui·xdotool 이 동작하지 않는다
 
-## 두 판 비교 (서버에서)
+## 두 판 비교
 
-두 판을 함께 띄우고, PC 에서 두 화면 탭(6080·6180)을 각각 열어 같은 강의를 같은 크기 창으로 재생하는 동안 잰다. 한 번에 한 판만 재생하고, 재생하는 판의 탭만 연다.
+측정 도구와 머신별 결과는 [`../bench`](../bench/README.md) 에 있다.
 
 ```bash
-cd ~/git/docker-composes/ubuntu-lecture/selkies
-./compare.sh 60 lecture-novnc      # noVNC 탭에서 재생 중일 때 (8090 콘솔의 듣기도 켠 상태)
-./compare.sh 60 lecture-selkies    # selkies 탭에서 재생 중일 때
+cd ~/git/docker-composes/ubuntu-lecture/bench
+./run.sh <라벨>                     # 측정 전용 인스턴스로 자동 측정 → results/<시각>_<라벨>.md
+./measure.sh 60 lecture-selkies     # 실제 인스턴스를 PC·터널로 보는 중에 손으로 잴 때
 ```
-
-- 출력: 컨테이너별 CPU 평균, 메모리 최대, 송신량(MB, Mbps). 송신량이 곧 터널로 PC 에 가는 양이다
-- 체감 항목은 직접 본다: 영상 끊김, 소리와 화면 어긋남, 조작 반응
 
 ## 화면 송출 설정
 
@@ -142,9 +139,9 @@ selkies 기본값(60fps · CRF 25 · 배율만큼 키운 해상도)을 강의 �
 - 화면 왼쪽 사이드바에서 접속한 브라우저마다 바꿀 수 있다. 글자가 흐리게 보이면 사이드바의 HiDPI 를 켠다 (그 브라우저에 기억된다). 대신 Retina 에서는 CPU·송신량이 2~3배가 된다
 - 서버 쪽 기본값을 바꾸려면 `.env` 에 위 설정 표의 변수를 넣고 `docker compose up -d`
 
-### 맥 로컬 측정 (2026-12-03, M1 · Docker Desktop 4코어 · 각 30초)
+### 맥 로컬 측정 (2026-12-03, M1 · Docker Desktop 4코어 · 각 30초, 원자료 [`../bench/results`](../bench/results))
 
-컨테이너 화면 1280x720, PC 쪽은 헤드리스 Chrome 1280x720 창으로 접속했다. CPU 는 컨테이너 전체(브라우저 영상 재생 포함, 400% 만점). noVNC 는 8090 소리 스트림(mp3 128kbps)을 같이 받았다. 루프백이라 대역폭 제한은 없다.
+컨테이너 화면 1280x720, PC 쪽은 헤드리스 Chrome 1280x720 창으로 접속했다. CPU 는 컨테이너 전체(브라우저 영상 재생 포함, 코어당 100%). noVNC 는 8090 소리 스트림(mp3 128kbps)을 같이 받았다. 루프백이라 대역폭 제한은 없다.
 
 강의형 영상 (슬라이드가 10초마다 바뀌고 오른쪽 아래 320x240 만 계속 움직임 + 소리):
 

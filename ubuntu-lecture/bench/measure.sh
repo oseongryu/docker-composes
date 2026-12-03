@@ -1,5 +1,5 @@
 #!/bin/bash
-# 사용: ./compare.sh [초=60] [컨테이너...=lecture-novnc lecture-selkies]
+# 사용: ./measure.sh [초=60] [컨테이너...=lecture-novnc lecture-selkies]
 # 화면을 연 채 같은 강의를 재생하는 동안 컨테이너별 CPU 평균·메모리 최대·송신량을 잰다.
 secs=${1:-60}
 shift
