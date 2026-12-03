@@ -16,7 +16,7 @@ import subs
 
 NOTES = Path.home() / 'notes'
 APP = Path(__file__).parent
-SOURCE = 'lecture.monitor'
+SOURCE = os.environ.get('AUDIO_SOURCE') or 'lecture.monitor'
 FILES = {'summary.md', 'transcript.txt', 'subtitle.txt', 'meta.json', 'error.log', 'audio.ogg'}
 NAME = re.compile(r'^[\w\-]+$')
 RANGE = re.compile(r'^bytes=(\d*)-(\d*)$')

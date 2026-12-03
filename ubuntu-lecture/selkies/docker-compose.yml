@@ -1,0 +1,21 @@
+services:
+  lecture-selkies:
+    build:
+      context: ..
+      dockerfile: selkies/Dockerfile
+    image: oseongryu/lecture-selkies:latest
+    container_name: ${NAME:-lecture-selkies}
+    # 화면·녹음 콘솔 모두 인증이 없으므로 기본은 localhost 바인딩 (원격은 ssh -L 로 터널)
+    ports:
+      - "${BIND:-127.0.0.1}:${SCREEN_PORT:-6180}:3000"
+      - "${BIND:-127.0.0.1}:${CONSOLE_PORT:-8190}:8090"
+    volumes:
+      - ${DATA_DIR:-./data}:/config
+      - ${COURSE_DIR:-../../../../references/study}:/courses:ro
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - WHISPER_MODEL=${WHISPER_MODEL:-medium}
+      - COURSE_XLSX=/courses/디지털 원격훈련 HRD 아카이브 과정 리스트.xlsx
+    shm_size: "2g"
+    restart: unless-stopped

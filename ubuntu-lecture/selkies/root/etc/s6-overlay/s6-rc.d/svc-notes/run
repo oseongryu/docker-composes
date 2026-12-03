@@ -1,0 +1,4 @@
+#!/usr/bin/with-contenv bash
+
+cd "$HOME"
+exec s6-setuidgid abc env PYTHONNOUSERSITE=1 /opt/venv/bin/python /app/server.py

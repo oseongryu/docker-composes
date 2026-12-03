@@ -1,0 +1,8 @@
+*
+!novnc/app
+!novnc/certs
+!novnc/fcitx5
+!novnc/sitecustomize.py
+!novnc/shell.sh
+!selkies/root
+**/__pycache__

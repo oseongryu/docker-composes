@@ -1,0 +1,9 @@
+#!/bin/bash
+
+rm -rf /tmp/lecture-fcitx5
+XDG_CONFIG_HOME=/tmp/lecture-fcitx5 fcitx5 -d --replace >/dev/null 2>&1
+
+while true; do
+    /usr/local/bin/lecture-browser
+    sleep 2
+done

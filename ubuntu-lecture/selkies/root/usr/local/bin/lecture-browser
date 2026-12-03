@@ -1,0 +1,3 @@
+#!/bin/sh
+export GTK_IM_MODULE=fcitx QT_IM_MODULE=fcitx XMODIFIERS=@im=fcitx
+exec /usr/local/bin/browser --no-sandbox --no-first-run --start-maximized --password-store=basic --user-data-dir="$HOME/.config/browser" --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 "$@"

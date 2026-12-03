@@ -1,0 +1,19 @@
+#!/usr/bin/with-contenv bash
+
+mkdir -p "$HOME/notes" "$HOME/.config/openbox"
+[ -f "$HOME/.Xauthority" ] || touch "$HOME/.Xauthority"
+chown abc:abc "$HOME/notes" "$HOME/.config/openbox" "$HOME/.Xauthority"
+rm -f "$HOME"/.config/browser/Singleton*
+
+cp /defaults/autostart "$HOME/.config/openbox/autostart"
+chown abc:abc "$HOME/.config/openbox/autostart"
+
+nssdb="$HOME/.pki/nssdb"
+for crt in /usr/local/share/ca-certificates/extra/*.crt; do
+    [ -f "$crt" ] || continue
+    s6-setuidgid abc mkdir -p "$nssdb"
+    [ -f "$nssdb/cert9.db" ] || s6-setuidgid abc certutil -d "sql:$nssdb" -N --empty-password
+    s6-setuidgid abc certutil -d "sql:$nssdb" -A -t "C,," -n "$(basename "$crt" .crt)" -i "$crt" \
+        && echo "인증서등록 $(basename "$crt")" \
+        || echo "인증서실패 $(basename "$crt")"
+done
