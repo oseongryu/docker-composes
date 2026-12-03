@@ -20,7 +20,8 @@
 | 화면 크기 | `data/resolution` 파일로 바꿈 | 접속한 브라우저 창 크기에 자동으로 맞춤 |
 | 기반 | `python:3.12-slim` + Xvfb·fluxbox·x11vnc | `linuxserver/baseimage-selkies:debiantrixie` (X11 모드, openbox) |
 | 사용자·홈 | `lecture` · `/home/lecture` | `abc` · `/config` |
-| 유휴 메모리 (맥 측정) | 약 390MB | 약 460~490MB |
+| 유휴 메모리 (맥 측정) | 약 340~390MB | 약 380~490MB |
+| 터널 지연 30ms (맥에서 흉내) | 화면 갱신 14~18fps 로 떨어짐 | 30fps 유지 ([`../bench`](../bench/README.md)) |
 
 - 콘솔의 `듣기 시작` 은 쓰지 않는다. selkies 화면이 이미 소리를 내므로 켜면 두 번 들린다. 녹음은 듣기와 무관하게 컨테이너 안에서 바로 받는다 (`AUDIO_SOURCE=output.monitor`)
 - 콘솔의 `/screen` 페이지는 noVNC 전용이라 여기서는 쓰지 않는다. 화면은 6180 탭에서 본다
