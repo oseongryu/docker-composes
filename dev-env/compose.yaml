@@ -23,6 +23,15 @@ services:
     env_file: *env
     volumes: *cache
 
+  # 다른 계정의 Claude Code 를 에이전트로 돌린다. 컨테이너는 sv-git-graph 의 `git graph agent` 가 띄운다
+  claude:
+    image: dev-env-claude:1
+    build: images/claude
+    init: true
+    working_dir: /app
+    env_file: *env
+    volumes: *cache
+
   # Capacitor 안드로이드 빌드 (JDK 21, 안드로이드 SDK)
   android:
     image: dev-env-android:1

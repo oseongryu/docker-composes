@@ -9,6 +9,7 @@
 | `node` | node 24 | 개발 서버, 웹 빌드 |
 | `check` | node, 크롬, 한글 글꼴, puppeteer-core | 헤드리스 검사, 화면 찍기 |
 | `android` | node, JDK 21, 안드로이드 SDK | Capacitor 앱 빌드 |
+| `claude` | node, git, ripgrep, python3, Claude Code | 다른 Claude 계정을 에이전트로 돌리기. `sv-git-graph` 의 `git graph agent` 가 이미지를 직접 쓴다 |
 
 ## 기기마다 한 번
 
@@ -82,6 +83,8 @@ volumes:
 ## 이미지 고치기
 
 `images/` 의 `Dockerfile` 을 고치면 `compose.yaml` 의 이미지 태그 숫자를 올리고 `docker compose build` 를 돌린다. 태그가 그대로면 다른 기기와 프로젝트가 옛 이미지를 계속 쓴다.
+
+`images/claude` 의 Claude Code 판은 이 PC 에 깔린 것과 맞춘다. 올리면 `sv-git-graph` 의 `config.json` 에 `agentImage` 로 새 태그를 적거나 그쪽 기본값을 바꾼다.
 
 ## 정리
 
