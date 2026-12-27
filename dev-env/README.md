@@ -67,6 +67,7 @@ volumes:
 - postgres 처럼 스스로 볼륨을 만드는 이미지는 데이터 경로를 바인드로 지정한다. 지정하지 않으면 이름 없는 볼륨이 남는다
 - `node_modules` 를 볼륨에 두는 것은 윈도우에서 바인드가 느리기 때문이다 (설치 7배, 읽기 5배). 볼륨을 지워도 `cache/npm` 덕에 인터넷 없이 다시 설치된다
 - 파이썬 가상환경도 같다. 바인드에 두면 `import torch` 가 2초에서 33초로 늘어, 시간 제한이 있는 도구는 뜨지 못한다
+- 규칙 밖으로 남겨 둔 볼륨은 `sv-platform_claude-state` 하나다. `sv-platform/docker/worktree/compose.windows.yml` 이 윈도우에서 바인드하면 권한·경로 문제가 난다는 이유로 볼륨을 쓰도록 정해 두었다
 
 ## 환경 설정
 
