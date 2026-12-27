@@ -15,3 +15,5 @@ nuxt-fredit/vue/script/zu*
 
 gitlab/data
 claude-auth-vnc/data
+
+dev-env/env/local.env

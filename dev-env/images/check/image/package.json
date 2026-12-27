@@ -1,0 +1,9 @@
+{
+  "name": "check",
+  "version": "1.0.0",
+  "private": true,
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}

@@ -1,0 +1,29 @@
+# 프로젝트의 compose.yaml 이 extends 로 가져다 쓰는 틀. 쓰는 법은 README.md
+# env/local.env 가 없으면 뜨지 않는다 (기기마다 한 번 만든다)
+name: dev-env
+
+services:
+  # 개발 서버, 웹 빌드
+  node:
+    image: node:24.23.0-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
+    init: true
+    working_dir: /app
+    env_file: &env
+      - env/common.env
+      - env/local.env
+
+  # 헤드리스 크롬 검사, 화면 찍기 (크롬, 한글 글꼴, puppeteer-core)
+  check:
+    image: dev-env-check:1
+    build: images/check
+    init: true
+    working_dir: /app
+    env_file: *env
+
+  # Capacitor 안드로이드 빌드 (JDK 21, 안드로이드 SDK)
+  android:
+    image: dev-env-android:1
+    build: images/android
+    init: true
+    working_dir: /app
+    env_file: *env
