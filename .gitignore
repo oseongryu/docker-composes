@@ -17,3 +17,4 @@ gitlab/data
 claude-auth-vnc/data
 
 dev-env/env/local.env
+dev-env/cache/

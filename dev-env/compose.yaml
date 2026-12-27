@@ -11,6 +11,8 @@ services:
     env_file: &env
       - env/common.env
       - env/local.env
+    volumes: &cache
+      - ./cache/npm:/cache/npm
 
   # 헤드리스 크롬 검사, 화면 찍기 (크롬, 한글 글꼴, puppeteer-core)
   check:
@@ -19,6 +21,7 @@ services:
     init: true
     working_dir: /app
     env_file: *env
+    volumes: *cache
 
   # Capacitor 안드로이드 빌드 (JDK 21, 안드로이드 SDK)
   android:
@@ -27,3 +30,4 @@ services:
     init: true
     working_dir: /app
     env_file: *env
+    volumes: *cache
