@@ -93,4 +93,4 @@ sh clean.sh
 
 ## 아직 옮기지 않은 것
 
-`arcade-defenses` 의 `arcade-defense-mobile:2`, `arcade-defense-check:4` 가 여기 `android`, `check` 와 같은 내용이다. 그 이미지를 쓰는 `arcade-defenses`, `arcade-camera`, `norimadang` 과 `node:22-slim` 을 직접 쓰는 `arcade`, `arcade-kit` 은 아직 예전 방식 그대로다. `rn-shorts` 의 안드로이드 빌드(JDK 17, NDK)는 틀이 없다.
+`arcade-defenses` 의 `arcade-defense-mobile:2`, `arcade-defense-check:4` 가 여기 `android`, `check` 와 같은 내용이다. 그 이미지를 쓰는 `arcade-defenses`, `norimadang` 과 `node:22-slim` 을 직접 쓰는 `arcade`, `arcade-kit` 은 아직 예전 방식 그대로다. `rn-shorts` 의 안드로이드 빌드(JDK 17, NDK)는 틀이 없다.
