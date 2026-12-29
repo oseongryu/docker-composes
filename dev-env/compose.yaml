@@ -32,11 +32,21 @@ services:
     env_file: *env
     volumes: *cache
 
-  # Capacitor 안드로이드 빌드 (JDK 21, 안드로이드 SDK)
+  # 웹 게임의 안드로이드 앱 빌드 (JDK 21, 안드로이드 SDK). 판과 명령은 mobile/ 에 있다
+  # 쓰는 쪽 compose.yaml 에 volumes: gradle: name: dev-env_gradle 을 적는다 (Gradle 캐시를 앱들이 함께 쓴다)
   android:
     image: dev-env-android:1
     build: images/android
     init: true
     working_dir: /app
     env_file: *env
-    volumes: *cache
+    command: sh android/build.sh
+    volumes:
+      - ./cache/npm:/cache/npm
+      - ./mobile:/mobile:ro
+      - gradle:/root/.gradle
+
+volumes:
+  gradle:
+    name: dev-env_gradle
+    external: true
