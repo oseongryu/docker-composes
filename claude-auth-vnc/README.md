@@ -46,7 +46,7 @@ docker compose logs -f
 docker compose down
 ```
 
-`SCRIPTS_DIR` 가 기본값(`../../git-worktree-web/scripts`) 으로 안 맞으면 `.env` 또는 환경변수로 override.
+`SCRIPTS_DIR` 가 기본값(`~/git/git-worktree-web/scripts`) 으로 안 맞으면 `.env` 또는 환경변수로 override.
 
 ## 사용 흐름 (핵심)
 
@@ -134,5 +134,5 @@ curl -s $API_URL/api/profiles | jq .   # 또는 /api/claude/accounts
 ## 참고 파일
 
 - `../claude-auth/` — 헤드리스 동등물 (Playwright 기반, 같은 register 스크립트 사용)
-- `../../git-worktree-web/scripts/claude-credentials-register.sh` — wm 으로 push 하는 단일 진입점
-- `../../git-worktree-web/CLAUDE.md` 의 "프로필 (멀티 프로필)" 섹션 — wm 쪽 모델 설명
+- `~/git/git-worktree-web/scripts/claude-credentials-register.sh` — wm 으로 push 하는 단일 진입점
+- `~/git/git-worktree-web/CLAUDE.md` 의 "프로필 (멀티 프로필)" 섹션 — wm 쪽 모델 설명

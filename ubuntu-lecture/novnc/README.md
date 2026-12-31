@@ -81,7 +81,7 @@ cd ~/git/docker-composes/ubuntu-lecture/novnc && docker compose up -d --build
 | 변수 | 기본값 | 설명 |
 |---|---|---|
 | `BIND` | `127.0.0.1` | 포트 바인딩 주소. noVNC·콘솔 모두 인증이 없으므로 그대로 두고 터널로 접속 |
-| `COURSE_DIR` | `../../../../references/study` | 과정 리스트 엑셀이 있는 폴더 |
+| `COURSE_DIR` | `~/references/study` | 과정 리스트 엑셀이 있는 폴더 |
 | `WHISPER_MODEL` | `medium` | `small` 은 빠르고 `large-v3` 는 정확하다. CPU 전사라 큰 모델일수록 오래 걸린다 |
 | `RESOLUTION` | `1920x1080x24` | 가상 화면 기본 해상도. 실행 중 변경은 [화면 크기 바꾸기](#화면-크기-바꾸기-실행-중) 가 우선한다 |
 | `AUDIO_MODE` | `basic` | 콘솔·`/screen`·noVNC 소리 막대의 처음 재생 방식. `basic` 기본, `low` 저지연. 페이지에서 바꾸면 그 탭에서만 바뀐다 |

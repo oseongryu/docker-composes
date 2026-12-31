@@ -84,7 +84,7 @@ cd ../selkies && docker compose up -d
 | `CONSOLE_PORT` | `8190` | 녹음·노트 콘솔 포트 |
 | `NAME` | `lecture-selkies` | 컨테이너 이름 |
 | `DATA_DIR` | `./data` | `/config` (녹음·노트·브라우저 프로필·claude 로그인) |
-| `COURSE_DIR` | `../../../../references/study` | 과정 리스트 엑셀이 있는 폴더 |
+| `COURSE_DIR` | `~/references/study` | 과정 리스트 엑셀이 있는 폴더 |
 | `WHISPER_MODEL` | `medium` | 전사 모델 (`small`·`medium`·`large-v3`) |
 | `PUID`·`PGID` | `1000` | 데이터 폴더 파일 소유자 |
 | `SELKIES_USE_CSS_SCALING` | `true` | `true` 면 Retina 같은 고배율 화면에서도 창의 논리 크기(예 1280x720)로 송출하고 늘려 보인다. `false` 면 배율만큼 키워(예 2560x1440) 송출 |

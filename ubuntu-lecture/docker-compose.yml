@@ -11,7 +11,7 @@ services:
       - "13389:3389"
     volumes:
       - ~/git:/git
-      - ~/git/docker-composes/static/app:/app
+      - ../static/app:/app
     restart: always
     stdin_open: true # docker run -i
     tty: true # docker run -t

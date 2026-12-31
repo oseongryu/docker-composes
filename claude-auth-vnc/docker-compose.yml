@@ -11,7 +11,7 @@ services:
       # chrome 프로필 + claude HOME 영속
       - ./data:/data
       # wm 의 register 스크립트 재사용 (호스트 위치 다르면 .env 의 SCRIPTS_DIR 로 override)
-      - ${SCRIPTS_DIR:-../../git-worktree-web/scripts}:/scripts:ro
+      - ${SCRIPTS_DIR:-~/git/git-worktree-web/scripts}:/scripts:ro
     environment:
       - API_URL=${API_URL:-}
       - DISPLAY=:99

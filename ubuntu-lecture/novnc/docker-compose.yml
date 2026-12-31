@@ -9,7 +9,7 @@ services:
       - "${BIND:-127.0.0.1}:${CONSOLE_PORT:-8090}:8090"
     volumes:
       - ${DATA_DIR:-./data}:/home/lecture
-      - ${COURSE_DIR:-../../../../references/study}:/courses:ro
+      - ${COURSE_DIR:-~/references/study}:/courses:ro
     environment:
       - RESOLUTION=${RESOLUTION:-1920x1080x24}
       - WHISPER_MODEL=${WHISPER_MODEL:-medium}
