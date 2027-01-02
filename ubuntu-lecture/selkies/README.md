@@ -51,7 +51,7 @@ noVNC 판도 같이 쓰면 `-L 6080:localhost:6080 -L 8090:localhost:8090` 을 �
 ### 맥에서 바로 써 볼 때
 
 ```bash
-cd ~/git/docker-composes/ubuntu-lecture/selkies && docker compose up -d --build
+cd ~/.svt/apps/docker-composes/ubuntu-lecture/selkies && docker compose up -d --build
 ```
 
 맥은 arm64 라 브라우저가 Chromium 이다 (amd64 는 Google Chrome).
@@ -61,12 +61,12 @@ cd ~/git/docker-composes/ubuntu-lecture/selkies && docker compose up -d --build
 두 판은 서로 아무것도 공유하지 않는다 (이미지·컨테이너·데이터 폴더·포트가 다 다름).
 
 ```bash
-# selkies → noVNC 로 돌아가기
-cd ~/git/docker-composes/ubuntu-lecture/selkies && docker compose down
+# 저장소 폴더에서. selkies → noVNC 로 돌아가기
+cd ubuntu-lecture/selkies && docker compose down
 cd ../novnc && docker compose up -d
 
-# 둘 다 띄우기 (서버 CPU·메모리는 그만큼 더 쓴다)
-cd ~/git/docker-composes/ubuntu-lecture/novnc && docker compose up -d
+# 저장소 폴더에서. 둘 다 띄우기 (서버 CPU·메모리는 그만큼 더 쓴다)
+cd ubuntu-lecture/novnc && docker compose up -d
 cd ../selkies && docker compose up -d
 ```
 
@@ -128,7 +128,7 @@ noVNC 판과 같은 패키지(`/opt/venv`, Python 3.12)와 xdotool·scrot·xclip
 측정 도구와 머신별 결과는 [`../bench`](../bench/README.md) 에 있다.
 
 ```bash
-cd ~/git/docker-composes/ubuntu-lecture/bench
+cd ubuntu-lecture/bench
 ./run.sh <라벨>                     # 측정 전용 인스턴스로 자동 측정 → results/<시각>_<라벨>.md
 ./measure.sh 60 lecture-selkies     # 실제 인스턴스를 PC·터널로 보는 중에 손으로 잴 때
 ```

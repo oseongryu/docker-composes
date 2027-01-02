@@ -1,5 +1,5 @@
 #!/bin/sh
-# 사용 (호스트의 앱 저장소에서): sh ../docker-composes/dev-env/mobile/app.sh [apk|aab]
+# 사용 (호스트의 앱 저장소에서): sh ~/.svt/apps/docker-composes/dev-env/mobile/app.sh [apk|aab]
 # apk 는 시험용, aab 는 스토어용이다. 만든 파일을 보관 폴더(윈도우 C:\app, 맥 /app/apk, RELEASE_ARCHIVE_DIR 로 바꾼다)에 복사한다
 # aab 는 KEYS_DIR(기본 ~/keys)에 <앱>.jks 나 upload.jks 가 있으면 서명한다. 비밀번호는 같은 이름의 .pass 에서 읽고, 없으면 묻는다
 set -e

@@ -23,13 +23,15 @@ docker volume create dev-env_gradle
 
 ## 프로젝트에서 쓰기
 
+이 저장소는 svt 가 받는 `~/.svt/apps/docker-composes` 에 둔다. `extends` 의 `file` 에는 `~` 를 쓸 수 없어 상대 경로로 적는다.
+
 `~/git/<프로젝트>/compose.yaml` 에는 그 프로젝트만의 것(명령, 포트, 볼륨)만 적는다.
 
 ```yaml
 services:
   game:
     extends:
-      file: ../docker-composes/dev-env/compose.yaml
+      file: ../../.svt/apps/docker-composes/dev-env/compose.yaml
       service: node
     command: sh -c "npm install && npm run dev"
     ports:
@@ -75,8 +77,8 @@ volumes:
 웹 게임 넷(`arcade-defenses`, `arcade-kitchen`, `arcade-camera`, `dice-summoners`)은 같은 Gradle·AGP·SDK 로, 같은 명령으로 만든다. 앱 저장소에서 부른다.
 
 ```sh
-sh ../docker-composes/dev-env/mobile/app.sh apk   # 시험용 → C:\app\<앱>-<판>-debug.apk
-sh ../docker-composes/dev-env/mobile/app.sh aab   # 스토어용 → C:\app\<앱>-<판>.aab (키가 없으면 -unsigned.aab)
+sh ~/.svt/apps/docker-composes/dev-env/mobile/app.sh apk   # 시험용 → C:\app\<앱>-<판>-debug.apk
+sh ~/.svt/apps/docker-composes/dev-env/mobile/app.sh aab   # 스토어용 → C:\app\<앱>-<판>.aab (키가 없으면 -unsigned.aab)
 ```
 
 | 파일 (`mobile/`) | 하는 일 |

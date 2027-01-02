@@ -14,7 +14,7 @@
 ## run.sh
 
 ```bash
-cd ~/git/docker-composes/ubuntu-lecture/bench
+cd ubuntu-lecture/bench   # 저장소 폴더에서
 ./run.sh mac-m1                       # 라벨 (기본 local). 공개 저장소라 호스트 이름 대신 짧은 라벨을 쓴다
 SECS=60 DPRS="1" ./run.sh server      # 서버는 PC 가 보통 배율 1 이면
 VARIANTS=selkies CLIPS=lecture ./run.sh try

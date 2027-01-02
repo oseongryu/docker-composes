@@ -69,7 +69,7 @@ ssh -L 6080:localhost:6080 -L 8090:localhost:8090 <사용자>@<서버주소>
 ### 맥에서 바로 써 볼 때
 
 ```bash
-cd ~/git/docker-composes/ubuntu-lecture/novnc && docker compose up -d --build
+cd ~/.svt/apps/docker-composes/ubuntu-lecture/novnc && docker compose up -d --build
 ```
 
 터널 없이 위 두 주소를 연다. 엑셀은 기본 `COURSE_DIR` 에서 찾는다. 맥은 arm64 라 브라우저가 Chromium 이어서 Chrome 전용 플레이어는 재생되지 않을 수 있다.

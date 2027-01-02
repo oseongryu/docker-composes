@@ -35,7 +35,7 @@ docker-composes/claude-auth-vnc/
 ## 빌드 & 실행
 
 ```sh
-cd C:/Users/admin/git/docker-composes/claude-auth-vnc
+cd ~/.svt/apps/docker-composes/claude-auth-vnc
 
 # 첫 빌드 (이미지 ~1.2 GB 다운로드/빌드)
 API_URL=https://wm-api.<your-domain> docker compose up -d --build

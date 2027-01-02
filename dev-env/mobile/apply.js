@@ -3,13 +3,14 @@
 //       node apply.js --check         다른 값만 보고, 있으면 종료 코드 1. 앱별 판 표도 찍는다
 //       node apply.js [--check] 폴더  앱 하나만
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const V = JSON.parse(fs.readFileSync(path.join(__dirname, 'versions.json'), 'utf8'));
 const args = process.argv.slice(2);
 const check = args.includes('--check');
 const only = args.find(arg => !arg.startsWith('--'));
-const GIT = path.join(__dirname, '..', '..', '..');
+const GIT = path.join(os.homedir(), 'git');
 
 const read = file => fs.readFileSync(file, 'utf8');
 const lf = text => text.replace(/\r\n/g, '\n');
